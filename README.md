@@ -31,3 +31,7 @@ npx wrangler deploy
 
 ## 수정·배포
 GitHub Desktop에서 변경 내용을 Commit한 뒤 `Push origin`을 누르면 연결된 Cloudflare Git 빌드가 새 버전을 배포합니다.
+
+
+## 디자인 통일 업데이트
+이번 배포본에는 Swiss Blueprint 디자인을 전체 서브페이지에 적용하고, 승인된 컴팩트 메인 히어로를 반영했습니다. 상세 규칙은 `DESIGN_SYSTEM.md`를 참고하세요.
