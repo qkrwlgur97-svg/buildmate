@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://buildmate.1998boy.workers.dev/sitemap.xml
