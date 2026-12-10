@@ -21,7 +21,30 @@ header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1180px
 <div class="panel"><h2>장비·솔루션</h2><p>건설장비, 측량기기, BIM 및 건설 소프트웨어</p></div>
 </div></section>
 <section class="panel"><h2>등록 기업</h2><p>현재 등록된 기업이 없습니다. 기업의 등록 및 운영자 확인이 완료되면 이곳에 소개됩니다.</p><p class="muted">기업명, 업종, 소개, 대표 이미지, 홈페이지, 문의처 등을 확인한 후 게시할 예정입니다.</p></section>
-<section class="panel"><h2>기업 홍보 입점</h2><p>회사와 제품·서비스를 건축적산 도우미 방문자에게 소개하고 싶으신가요?</p><a class="btn" href="mailto:qkrwlgur98@naver.com?subject=%5B기업홍보관%20입점%20문의%5D">기업 입점 문의하기</a></section>
+<section class="panel"><h2>기업 홍보 입점</h2><p>회사와 제품·서비스를 건축적산 도우미 방문자에게 소개하고 싶으신가요?</p><button class="btn copy-email" type="button" onclick="copyContactEmail(this)">내 이메일 복사하기</button></section>
 </main>
 <footer><div class="wrap">건축적산 도우미 · 계산 결과는 참고용이며 실제 업무 적용 전 설계도서와 관련 기준을 확인하세요.</div></footer>
+
+<script>
+async function copyContactEmail(button){
+  const email = 'qkrwlgur98@naver.com';
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(email);
+    } else {
+      const field = document.createElement('textarea');
+      field.value = email; field.setAttribute('readonly', '');
+      field.style.position = 'fixed'; field.style.opacity = '0';
+      document.body.appendChild(field); field.select();
+      const copied = document.execCommand('copy'); field.remove();
+      if (!copied) throw new Error('copy failed');
+    }
+    const original = button.textContent;
+    button.textContent = '복사 완료';
+    window.setTimeout(() => { button.textContent = original; }, 1800);
+  } catch (error) {
+    window.prompt('아래 이메일 주소를 복사해 주세요.', email);
+  }
+}
+</script>
 </body></html>

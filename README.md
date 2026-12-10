@@ -1,2 +1,0 @@
-# buildmate
-Construction Estimating Assistant
